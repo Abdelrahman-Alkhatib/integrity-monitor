@@ -1,0 +1,37 @@
+# What to watch and how serious a change is. The first rule that fits a file decides.
+# Patterns are matched against the path inside the watched folder. * also crosses folders.
+
+ignore = ["cache/*", "*.tmp", "*~"]
+interval = 2          # seconds between checks while watching
+keep_text_below = 65536   # small text files are kept, so a change can be shown line by line
+
+[[rule]]
+match = ["bin/*", "*.exe", "*.dll"]
+severity = "critical"
+why = "Programs only change when they are updated."
+
+[[rule]]
+match = ["config/*", "*.conf", "*.ini"]
+severity = "high"
+why = "Settings decide what the server allows."
+
+[[rule]]
+match = ["www/*.php", "www/*.jsp", "www/*.aspx"]
+severity = "critical"
+why = "A new script in the website folder can give someone control of the server."
+
+[[rule]]
+match = ["www/*"]
+severity = "medium"
+why = "Pages visitors see."
+
+[[rule]]
+match = ["logs/*"]
+severity = "high"
+grows = true          # logs may get longer, but what is already written may not change
+why = "Rewritten logs can hide what happened."
+
+[[rule]]
+match = ["*"]
+severity = "low"
+why = "Everything else."
